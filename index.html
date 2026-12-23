@@ -3,14 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Dash Hunter — a fast-paced 2D HTML5 Canvas game.">
+  <meta name="description" content="Dash Hunter — a fast-paced futuristic 2D HTML5 Canvas arena game.">
   <title>Dash Hunter</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="game-wrapper">
     <div id="game-container">
-      <canvas id="game-canvas" aria-label="Dash Hunter game canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Dash Hunter arena canvas"></canvas>
+
+      <div class="arena-scanlines" aria-hidden="true"></div>
+
+      <!-- HUD (visible during gameplay) -->
+      <header id="hud" class="hud hidden" aria-label="Game HUD">
+        <div class="hud-left">
+          <span class="hud-pill" id="hud-level">SECTOR 01</span>
+          <span class="hud-pill hud-score">SCORE <strong id="hud-score-value">0</strong></span>
+        </div>
+        <div class="hud-right">
+          <button id="btn-hud-levels" class="btn btn-compact" type="button">Levels</button>
+          <button id="btn-hud-restart" class="btn btn-compact btn-danger" type="button">Restart</button>
+        </div>
+      </header>
+
+      <!-- Main Menu Overlay -->
+      <section id="main-menu" class="ui-overlay" aria-label="Main Menu">
+        <div class="menu-panel">
+          <p class="eyebrow">FUTURISTIC ARENA // V1.0</p>
+          <h1 class="game-title">
+            <span class="title-dash">DASH</span>
+            <span class="title-hunter">HUNTER</span>
+          </h1>
+          <p class="menu-subtitle">Outpace the grid. Strike fast. Own the arena.</p>
+
+          <nav class="menu-actions" aria-label="Game Controls">
+            <button id="btn-start" class="btn btn-primary" type="button">
+              <span class="btn-label">Start Game</span>
+            </button>
+            <div class="menu-secondary-row">
+              <button id="btn-levels" class="btn btn-secondary" type="button">
+                <span class="btn-label">Level Select</span>
+              </button>
+              <button id="btn-restart" class="btn btn-secondary btn-danger" type="button">
+                <span class="btn-label">Restart</span>
+              </button>
+            </div>
+          </nav>
+
+          <p class="selected-indicator">
+            Active Arena: <strong id="selected-level-label">Sector 01 — Neon Core</strong>
+          </p>
+        </div>
+      </section>
+
+      <!-- Level Selection Overlay -->
+      <section id="level-select" class="ui-overlay hidden" aria-label="Level Selection">
+        <div class="menu-panel level-panel">
+          <p class="eyebrow">ARENA SELECTOR</p>
+          <h2 class="section-title">Choose Your Sector</h2>
+
+          <div id="level-grid" class="level-grid">
+            <button class="level-card active" type="button" data-level="0">
+              <span class="level-num">01</span>
+              <span class="level-name">Neon Core</span>
+              <span class="level-diff">Standard</span>
+            </button>
+            <button class="level-card" type="button" data-level="1">
+              <span class="level-num">02</span>
+              <span class="level-name">Cyber Vault</span>
+              <span class="level-diff">Intense</span>
+            </button>
+            <button class="level-card" type="button" data-level="2">
+              <span class="level-num">03</span>
+              <span class="level-name">Void Citadel</span>
+              <span class="level-diff">Extreme</span>
+            </button>
+          </div>
+
+          <div class="level-actions">
+            <button id="btn-level-back" class="btn btn-secondary" type="button">Back</button>
+            <button id="btn-level-play" class="btn btn-primary" type="button">Deploy</button>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
   <noscript>Please enable JavaScript to play Dash Hunter.</noscript>
